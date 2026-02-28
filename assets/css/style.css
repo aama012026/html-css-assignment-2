@@ -1,7 +1,6 @@
 @import url('https://fonts.googleapis.com/css2?family=Lexend+Deca:wght@400..500&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Big+Shoulders:opsz,wght@10..72,700&display=swap');
 
-
 :root {
 	--c-bright-orange: hsl(31, 77%, 52%);
 	--c-dark-cyan: hsl(184, 100%, 22%);
@@ -31,8 +30,8 @@ body {
 
 /* Layout */
 main {
-	width: 100vw;
-	height: 100vh;
+	min-width: 100vw;
+	min-height: 100vh;
 	display: flex;
 	justify-content: center;
 	align-items: center;
@@ -40,8 +39,8 @@ main {
 
 .card-box {
 	display: flex;
-	flex: 0 1 57em; 
-
+	flex: 0 1 57em;
+	
 	/* Select for the individual cards */
 	& > * {
 		box-sizing: border-box;
@@ -61,8 +60,6 @@ img.icon {
 	object-fit: contain;
 }
 
-
-
 /* Styling */
 .orange {
 	--bg: var(--c-bright-orange);
@@ -79,7 +76,7 @@ img.icon {
 .card {
 	color: var(--fg);
 	background: var(--bg);
-
+	
 	/* We could set border-radius on parent and clip with overflow auto, but
 	that can hinder future efforts if we want the sizing to be responsive. */
 	&:first-child {
@@ -90,7 +87,7 @@ img.icon {
 		border-top-right-radius: var(--border-radius-softbox);
 		border-bottom-right-radius: var(--border-radius-softbox);
 	}
-
+	
 	& h1 {
 		font-size: var(--font-size-heading);
 		font-family: "Big Shoulders", sans-serif;
@@ -100,7 +97,7 @@ img.icon {
 		text-transform: uppercase;
 		color: var(--fg-bright);
 	}
-
+	
 	& p {
 		font-family: "Lexend Deca", sans-serif;
 		font-optical-sizing: auto;
@@ -113,7 +110,7 @@ button.round {
 	height: var(--font-size-heading);
 	color: var(--bg);
 	background: var(--fg-bright);
-	border: none;
+	border: 0.15em solid var(--fg-bright);
 	/* This calculates the button border radius to half its height.
 	We could also set a very high absolute value, as it is implicitly
 	capped at half height. */
@@ -121,13 +118,27 @@ button.round {
 	padding: 0 1.5em;
 	font-family: "Lexend Deca", sans-serif;
 	font-weight: 500;
+	
+	&:focus-visible {
+		outline: 0.2em dashed var(--fg-bright);
+		outline-offset: 0.2em;
+	}
+	
+	&:hover {
+		background: var(--fg);
+	}
+	
+	&:active {
+		color:var(--fg-bright);
+		background: var(--bg);
+	}
 }
 
 @media (width < 600px) {
 	.card-box {
 		flex-direction: column;
 		justify-content: start;
-
+		
 		& > * {
 			height: auto;
 			& > * {
@@ -141,7 +152,7 @@ button.round {
 			}
 		}
 	}
-
+	
 	.card {
 		&:first-child {
 			border-top-left-radius: var(--border-radius-softbox);
